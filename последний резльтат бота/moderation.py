@@ -3,6 +3,8 @@ from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 from database import Database
 from typing import Dict, Any, List
 
+from aiogram.fsm.state import State, StatesGroup
+
 class ModerationSystem:
     def __init__(self, db: Database):
         self.db = db
@@ -130,8 +132,6 @@ class ModerationSystem:
             )
         except Exception as e:
             print(f"Не удалось отправить уведомление заказчику {customer_id}: {e}")
-
-from aiogram.fsm.state import State, StatesGroup
 
 class TaskCreationStates(StatesGroup):
     """Состояния для создания задания"""

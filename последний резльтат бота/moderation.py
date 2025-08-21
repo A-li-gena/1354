@@ -131,33 +131,29 @@ class ModerationSystem:
         except Exception as e:
             print(f"Не удалось отправить уведомление заказчику {customer_id}: {e}")
 
-class TaskCreationStates:
-    """Состояния для создания задания"""
-    from aiogram.fsm.state import State, StatesGroup
-    
-    class CreateTask(StatesGroup):
-        waiting_for_title = State()
-        waiting_for_description = State()
-        waiting_for_price = State()
-        waiting_for_location = State()
-        waiting_for_metro = State()
-        waiting_for_hours = State()
-        waiting_for_roles = State()
-        waiting_for_role_counts = State()
-        waiting_for_start_date = State()
-        waiting_for_admin_notes = State()
-        confirming = State()
+from aiogram.fsm.state import State, StatesGroup
 
-class ModerationStates:
+class TaskCreationStates(StatesGroup):
+    """Состояния для создания задания"""
+    waiting_for_title = State()
+    waiting_for_description = State()
+    waiting_for_price = State()
+    waiting_for_location = State()
+    waiting_for_metro = State()
+    waiting_for_hours = State()
+    waiting_for_roles = State()
+    waiting_for_role_counts = State()
+    waiting_for_start_date = State()
+    waiting_for_admin_notes = State()
+    confirming = State()
+
+class ModerationStates(StatesGroup):
     """Состояния для модерации"""
-    from aiogram.fsm.state import State, StatesGroup
-    
-    class ModerateTask(StatesGroup):
-        waiting_for_worker_price = State()
-        waiting_for_description_edit = State()
-        waiting_for_location_edit = State()
-        waiting_for_notes = State()
-        waiting_for_requirements_edit = State()
+    waiting_for_worker_price = State()
+    waiting_for_description_edit = State()
+    waiting_for_location_edit = State()
+    waiting_for_notes = State()
+    waiting_for_requirements_edit = State()
 
 def get_metro_stations_keyboard() -> InlineKeyboardMarkup:
     """Клавиатура выбора станций метро"""
